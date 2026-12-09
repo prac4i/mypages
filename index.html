@@ -130,11 +130,61 @@ body[data-view="note"] #homeHead,body[data-view="note"] #home{display:none}
 .titlein:hover{border-color:var(--line)}
 .titlein::placeholder{color:var(--muted);font-weight:400}
 #backBtn{white-space:nowrap}
+
+.printhead{display:none}
+.exdlg{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px 22px 18px;width:min(92vw,27rem);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.exdlg::backdrop{background:rgba(0,0,0,.45)}
+.exdlg h2{margin:0 0 14px;font-size:18px}
+.exgrid{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center}
+.exgrid select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.exgrid input[type="checkbox"]{width:18px;height:18px;justify-self:end;accent-color:var(--accent)}
+.exhelp{margin:16px 0 14px;color:var(--muted);font-size:13.5px}
+.exbtns{display:flex;justify-content:flex-end}
+@page{size:A4;margin:16mm 16mm 16mm 16mm}
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--surface:#fff;--ink:#111;--muted:#555;--line:#cfcdc8;--accent:#1f6f6b;--code:#f4f3f0;color-scheme:light;padding:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important;color:#111!important}
+  #homeHead,#noteHead,#findbar,footer,.toast,.mirror,.editor,.codehead .copy,.card-del,#exportDlg{display:none!important}
+  main{display:block!important;overflow:visible!important}
+  body[data-view="home"] main{display:none!important}
+  #home,.homewrap{overflow:visible!important;padding:0!important;max-width:none!important}
+  .pane{overflow:visible!important}
+  .preview{display:block!important;height:auto!important;border:0!important}
+  .printhead.has{display:block}
+  body[data-ptitle="0"] .printhead{display:none!important}
+  .printhead{padding-bottom:8pt;margin-bottom:14pt;border-bottom:1px solid #cfcdc8}
+  .printhead h1{margin:0 0 4pt;font:700 24pt/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#000}
+  .printhead p{margin:0;color:#666;font:9.5pt system-ui,sans-serif}
+  .prose{max-width:none!important;margin:0!important;padding:0!important;font-size:11.5pt!important;line-height:1.6!important;color:#111}
+  .prose h1,.prose h2,.prose h3,.prose h4{break-after:avoid;page-break-after:avoid;color:#000}
+  .prose p,.prose li{orphans:3;widows:3}
+  .prose pre,.prose blockquote,.prose tr,.prose img,.prose .math-block,.prose .codehead{break-inside:avoid;page-break-inside:avoid}
+  .prose .codehead{break-after:avoid;page-break-after:avoid}
+  .prose img{max-height:230mm;object-fit:contain}
+  .prose table{display:table!important;overflow:visible!important;width:auto}
+  .prose th{border-bottom:1.5px solid #888}
+  .prose .math-block{overflow:visible!important}
+  .prose pre{white-space:pre-wrap!important;overflow-wrap:anywhere;overflow:visible!important}
+  .prose a{color:#111;text-decoration:underline}
+  body[data-plinks="1"] .prose a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#555;word-break:break-all}
+  mark.hit{background:none!important;box-shadow:none!important;color:inherit!important}
+  body[data-pcode="dark"] .prose .codeblock{background:#1f1e1b!important}
+  body:not([data-pcode="dark"]) .prose .codeblock{background:#f6f5f2;color:#1b1b1b;border:1px solid #d6d4ce}
+  body:not([data-pcode="dark"]) .prose .codeblock code{color:#1b1b1b}
+  body:not([data-pcode="dark"]) .codehead .lang{color:#666}
+  body:not([data-pcode="dark"]) .codeblock .hljs-comment,body:not([data-pcode="dark"]) .codeblock .hljs-quote{color:#6b6b6b}
+  body:not([data-pcode="dark"]) .codeblock .hljs-string,body:not([data-pcode="dark"]) .codeblock .hljs-regexp,body:not([data-pcode="dark"]) .codeblock .hljs-addition,body:not([data-pcode="dark"]) .codeblock .hljs-symbol,body:not([data-pcode="dark"]) .codeblock .hljs-bullet{color:#0b6b4f}
+  body:not([data-pcode="dark"]) .codeblock .hljs-number,body:not([data-pcode="dark"]) .codeblock .hljs-literal,body:not([data-pcode="dark"]) .codeblock .hljs-meta{color:#9a5200}
+  body:not([data-pcode="dark"]) .codeblock .hljs-keyword,body:not([data-pcode="dark"]) .codeblock .hljs-selector-tag,body:not([data-pcode="dark"]) .codeblock .hljs-tag,body:not([data-pcode="dark"]) .codeblock .hljs-name,body:not([data-pcode="dark"]) .codeblock .hljs-deletion{color:#b0204a}
+  body:not([data-pcode="dark"]) .codeblock .hljs-built_in,body:not([data-pcode="dark"]) .codeblock .hljs-type{color:#6a3fb8}
+  body:not([data-pcode="dark"]) .codeblock .hljs-title,body:not([data-pcode="dark"]) .codeblock .hljs-attr,body:not([data-pcode="dark"]) .codeblock .hljs-attribute,body:not([data-pcode="dark"]) .codeblock .hljs-property,body:not([data-pcode="dark"]) .codeblock .hljs-selector-class,body:not([data-pcode="dark"]) .codeblock .hljs-selector-id{color:#1658a8}
+}
 </style>
 </head>
 <body data-view="home" data-mode="edit">
 <header id="homeHead">
-  <div class="brand"><span aria-hidden="true">📓</span><strong>Notebook[Multiple]</strong></div>
+  <div class="brand"><span aria-hidden="true">📓</span><strong>Notebook</strong></div>
   <input id="nq" class="hsearch" type="search" placeholder="Search notes" aria-label="Search notes" autocomplete="off" spellcheck="false">
   <button class="btn primary" id="newBtn">New note</button>
 </header>
@@ -152,6 +202,7 @@ body[data-view="note"] #homeHead,body[data-view="note"] #home{display:none}
     <button class="btn" id="findBtn" aria-expanded="false" title="Find (Ctrl+F)">Find</button>
     <button class="btn" id="smaller" aria-label="Smaller text" title="Smaller text">A−</button>
     <button class="btn" id="bigger" aria-label="Larger text" title="Larger text">A+</button>
+    <button class="btn" id="exportBtn" title="PDF layout settings">Export PDF</button>
     <button class="btn" id="erase">Delete</button>
   </div>
 </header>
@@ -171,12 +222,33 @@ body[data-view="note"] #homeHead,body[data-view="note"] #home{display:none}
 <main>
   <textarea id="ed" class="pane editor" spellcheck="false" aria-label="Markdown text"
     placeholder="Paste or type markdown here.&#10;&#10;# Heading&#10;**bold**, *italic*, `code`&#10;- a list item&#10;- [ ] a task&#10;&#10;You can paste images too."></textarea>
-  <article class="pane preview" aria-label="Rendered text"><div class="prose" id="prose"></div></article>
+  <article class="pane preview" aria-label="Rendered text"><div class="printhead" id="printHead"><h1 id="phTitle"></h1><p id="phMeta"></p></div><div class="prose" id="prose"></div></article>
 </main>
 <footer>
   <span id="status">Saved in this browser</span>
   <span id="stats">0 words</span>
 </footer>
+<dialog id="exportDlg" class="exdlg" aria-labelledby="exTitle">
+  <h2 id="exTitle">Export as PDF</h2>
+  <div class="exgrid">
+    <label for="exPaper">Paper size</label>
+    <select id="exPaper"><option value="A4">A4</option><option value="Letter">Letter</option><option value="A5">A5</option></select>
+    <label for="exMargin">Margins</label>
+    <select id="exMargin"><option value="10">Narrow</option><option value="16">Normal</option><option value="24">Wide</option></select>
+    <label for="exSize">Text size</label>
+    <select id="exSize"><option value="10">Small</option><option value="11.5">Medium</option><option value="13">Large</option></select>
+    <label for="exCode">Code blocks</label>
+    <select id="exCode"><option value="light">Light (saves ink)</option><option value="dark">Dark (as on screen)</option></select>
+    <label for="exTitleChk">Note title at top (if set)</label>
+    <input type="checkbox" id="exTitleChk">
+    <label for="exPages">Page numbers</label>
+    <input type="checkbox" id="exPages">
+    <label for="exLinks">Show link addresses</label>
+    <input type="checkbox" id="exLinks">
+  </div>
+  <p class="exhelp">Only the note itself is exported. The toolbar, status bar and editor are left out. After choosing your settings, open <strong>Export → PDF</strong> in the artifact’s top bar to save the file. If your browser offers “Headers and footers”, untick it for a cleaner page.</p>
+  <div class="exbtns"><button class="btn primary" id="exDone">Done</button></div>
+</dialog>
 <div class="toast" id="toast" role="status"><span id="toastMsg">Note deleted.</span><button id="undo">Undo</button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
@@ -719,7 +791,7 @@ body[data-view="note"] #homeHead,body[data-view="note"] #home{display:none}
     disarm();
     render();setStatus(true);
     setMode(narrow()?(n.text.trim()?'read':'edit'):'split');
-    ed.scrollTop=0;pv.scrollTop=0;anchorsDirty=true;
+    ed.scrollTop=0;pv.scrollTop=0;anchorsDirty=true;paintPrintHead();
     if(!n.text.trim())ed.focus();
   }
   function showHome(){
@@ -794,11 +866,51 @@ body[data-view="note"] #homeHead,body[data-view="note"] #home{display:none}
   $('newBtn').addEventListener('click',newNote);
   $('backBtn').addEventListener('click',function(){location.hash='';showHome()});
   nq.addEventListener('input',renderHome);
-  titleIn.addEventListener('input',function(){touch();scheduleSave()});
+  titleIn.addEventListener('input',function(){touch();paintPrintHead();scheduleSave()});
   titleIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ed.focus()}});
   window.addEventListener('hashchange',route);
   window.addEventListener('pagehide',flushSave);
   document.addEventListener('visibilitychange',function(){if(document.hidden)flushSave()});
+
+  /* ---------- PDF export settings (applied through print styles) ---------- */
+  var PS_KEY='notebook:print', ps={paper:'A4',margin:'16',size:'11.5',code:'light',title:true,pages:true,links:false};
+  (function(){
+    var r=read(PS_KEY);
+    if(!r)return;
+    try{var o=JSON.parse(r);Object.keys(ps).forEach(function(k){if(k in o)ps[k]=o[k]})}catch(e){}
+  })();
+  var printStyle=document.createElement('style'), dlg=$('exportDlg');
+  printStyle.id='printStyle';document.head.appendChild(printStyle);
+  function applyPrint(){
+    var m=+ps.margin||16, css='@page{size:'+ps.paper+';margin:'+m+'mm '+m+'mm '+Math.max(m,14)+'mm '+m+'mm}';
+    if(ps.pages)css+='@page{@bottom-center{content:counter(page) " / " counter(pages);font:9pt system-ui,sans-serif;color:#666}}';
+    css+='@media print{.prose{font-size:'+(+ps.size||11.5)+'pt!important}}';
+    printStyle.textContent=css;
+    var d=document.body.dataset;
+    d.pcode=ps.code==='dark'?'dark':'light';d.ptitle=ps.title?'1':'0';d.plinks=ps.links?'1':'0';
+  }
+  function paintPrintHead(){
+    var t=cur?cur.title.trim():'';
+    $('printHead').classList.toggle('has',!!t);
+    $('phTitle').textContent=t;
+    $('phMeta').textContent=cur?'Last edited '+new Date(cur.updated).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}):'';
+  }
+  function fillDlg(){
+    $('exPaper').value=ps.paper;$('exMargin').value=ps.margin;$('exSize').value=ps.size;$('exCode').value=ps.code;
+    $('exTitleChk').checked=!!ps.title;$('exPages').checked=!!ps.pages;$('exLinks').checked=!!ps.links;
+  }
+  function readDlg(){
+    ps.paper=$('exPaper').value;ps.margin=$('exMargin').value;ps.size=$('exSize').value;ps.code=$('exCode').value;
+    ps.title=$('exTitleChk').checked;ps.pages=$('exPages').checked;ps.links=$('exLinks').checked;
+    write(PS_KEY,JSON.stringify(ps));applyPrint();
+  }
+  $('exportBtn').addEventListener('click',function(){
+    fillDlg();paintPrintHead();
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  });
+  dlg.addEventListener('change',readDlg);
+  $('exDone').addEventListener('click',function(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')});
+  window.addEventListener('beforeprint',paintPrintHead);
 
   prose.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.copy');
@@ -821,6 +933,7 @@ body[data-view="note"] #homeHead,body[data-view="note"] #home{display:none}
   $('bigger').addEventListener('click',function(){fs+=1;applySize()});
   applySize();
 
+  applyPrint();
   loadNotes();
   route();
   openDB(loadImgs);
